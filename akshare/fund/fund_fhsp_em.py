@@ -6,6 +6,8 @@ Desc: 天天基金网-基金数据-分红送配
 https://fund.eastmoney.com/data/fundfenhong.html
 """
 
+import ast
+
 import pandas as pd
 import requests
 
@@ -213,7 +215,7 @@ def fund_fh_rank_em() -> pd.DataFrame:
         params.update({"page": str(page)})
         r = requests.get(url, params=params)
         data_text = r.text
-        temp_list = eval(
+        temp_list = ast.literal_eval(
             data_text[data_text.find("[["): data_text.find(";var fhph_jjgs")]
         )
         temp_df = pd.DataFrame(temp_list)

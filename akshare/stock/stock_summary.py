@@ -8,6 +8,7 @@ https://www.szse.cn/market/overview/index.html
 https://www.sse.com.cn/market/stockdata/statistic/
 """
 
+import ast
 import warnings
 from io import BytesIO, StringIO
 
@@ -125,7 +126,7 @@ def stock_szse_sector_summary(
         "script"
     )
     tags_dict = [
-        eval(
+        ast.literal_eval(
             item.string[item.string.find("{") : item.string.find("}") + 1]
             .replace("\n", "")
             .replace(" ", "")
